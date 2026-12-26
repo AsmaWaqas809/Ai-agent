@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent - Your Personal Assistant</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: "#09090f",
+            panel: "#11111b",
+            accent: "#8b5cf6"
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+
+<body class="bg-dark text-white min-h-screen">
+
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+      class="sidebar w-64 bg-panel border-r border-white/10 flex flex-col p-4">
+
+      <div class="flex items-center gap-3 mb-8">
+        <div class="logo-box">AI</div>
+        <div>
+          <h1 class="font-bold text-lg">AI Agent</h1>
+          <p class="text-xs text-gray-500">Your personal assistant</p>
+        </div>
+      </div>
+
+      <button id="newChatBtn"
+        class="w-full bg-accent hover:bg-purple-600 rounded-xl p-3 font-semibold mb-7 transition">
+        + New Chat
+      </button>
+
+      <p class="text-xs text-gray-500 uppercase tracking-wider mb-3">
+        Workspace
+      </p>
+
+      <nav class="space-y-2">
+
+        <button class="nav-item active" data-tool="chat">
+          <span>💬</span> AI Chat
+        </button>
+
+        <button class="nav-item" data-tool="image">
+          <span>🎨</span> Image Maker
+          <span class="coming">Soon</span>
+        </button>
+
+        <button class="nav-item" data-tool="homework">
+          <span>📚</span> Homework
+          <span class="coming">Soon</span>
+        </button>
+
+        <button class="nav-item" data-tool="work">
+          <span>💼</span> Work Assistant
+          <span class="coming">Soon</span>
+        </button>
+
+        <button class="nav-item" data-tool="home">
+          <span>🏠</span> Home Assistant
+          <span class="coming">Soon</span>
+        </button>
+
+      </nav>
+
+      <div class="mt-auto border-t border-white/10 pt-4">
+        <div class="flex items-center gap-3">
+          <div class="avatar">A</div>
+          <div>
+            <p class="text-sm font-semibold">My AI Agent</p>
+            <p class="text-xs text-gray-500">Personal Workspace</p>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Main Area -->
+    <main class="flex-1 flex flex-col min-w-0">
+
+      <!-- Header -->
+      <header class="h-16 border-b border-white/10 flex items-center justify-between px-5 md:px-8">
+
+        <div class="flex items-center gap-3">
+          <button id="menuBtn" class="md:hidden text-xl">
+            ☰
+          </button>
+
+          <div>
+            <h2 class="font-semibold">AI Assistant</h2>
+            <p class="text-xs text-gray-500">Powered by OpenAI</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="status-dot"></span>
+          <span class="text-xs text-gray-400">Ready to help</span>
+        </div>
+
+      </header>
+
+      <!-- Chat Area -->
+      <section id="chatArea"
+        class="flex-1 overflow-y-auto px-4 md:px-8 py-8">
+
+        <div id="welcomeScreen" class="welcome-screen">
+
+          <div class="welcome-icon">✦</div>
+
+          <h1 class="text-3xl md:text-4xl font-bold mb-3">
+            What can I help you with?
+          </h1>
+
+          <p class="text-gray-400 mb-10">
+            Ask anything. Your AI assistant is ready.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl w-full">
+
+            <button class="suggestion-card"
+              data-prompt="Help me with my homework and explain it step by step.">
+              <span>📚</span>
+              <div>
+                <h3>Homework Help</h3>
+                <p>Learn and solve problems</p>
+              </div>
+            </button>
+
+            <button class="suggestion-card"
+              data-prompt="Help me organize my daily work tasks.">
+              <span>💼</span>
+              <div>
+                <h3>Work Assistant</h3>
+                <p>Make work easier</p>
+              </div>
+            </button>
+
+            <button class="suggestion-card"
+              data-prompt="Give me creative ideas for my home.">
+              <span>🏠</span>
+              <div>
+                <h3>Home Assistant</h3>
+                <p>Ideas and daily planning</p>
+              </div>
+            </button>
+
+            <button class="suggestion-card"
+              data-prompt="Help me write a JavaScript program.">
+              <span>💻</span>
+              <div>
+                <h3>Coding Help</h3>
+                <p>Write and debug code</p>
+              </div>
+            </button>
+
+          </div>
+        </div>
+
+        <div id="messages"
+          class="max-w-3xl mx-auto space-y-6">
+        </div>
+
+      </section>
+
+      <!-- Input Area -->
+      <footer class="p-4 md:px-8 md:pb-7">
+
+        <div class="max-w-3xl mx-auto">
+
+          <div class="chat-input-box">
+
+            <textarea
+              id="messageInput"
+              rows="1"
+              maxlength="10000"
+              placeholder="Message your AI Agent..."
+              class="w-full bg-transparent outline-none resize-none text-white placeholder-gray-500"
+            ></textarea>
+
+            <div class="flex items-center justify-between mt-3">
+
+              <p class="text-xs text-gray-500">
+                AI can make mistakes. Check important information.
+              </p>
+
+              <button id="sendBtn"
+                class="send-btn"
+                aria-label="Send message">
+                ↑
+              </button>
+
+            </div>
+
+          </div>
+
+          <p class="text-center text-xs text-gray-600 mt-3">
+            AI Agent • Built with Tailwind CSS and OpenAI
+          </p>
+
+        </div>
+
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
